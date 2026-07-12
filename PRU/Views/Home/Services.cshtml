@@ -1,0 +1,336 @@
+﻿@{
+    ViewData["Title"] = "Services";
+}
+
+<h1 style="text-align: center; margin-top: 30px; margin-bottom: 20px;"><strong>About Us and Our @ViewData["Title"]</strong></h1>
+<br />
+<div class="about-container" style="text-align: center; padding: 20px; max-width: 1200px; margin: 0 auto;">
+    <!-- Photos -->
+    <div class="row" style="padding-bottom: 20px;">
+        <div class="col-6 col-sm-6 text-center">
+            <img src="/imgs/son-mechanic.jpg"
+                 class="img-fluid rounded"
+                 alt="Sam Alhout"
+                 style="max-height: 275px; width: auto; object-fit: cover; border-radius: 10px;">
+        </div>
+        <div class="col-6 col-sm-6 text-center">
+            <img src="/imgs/father-mechanic.jpg"
+                 class="img-fluid rounded"
+                 alt="Rimon Alhout"
+                 style="max-height: 275px; width: auto; object-fit: cover; border-radius: 10px;">
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <div style="text-align: left; max-width: 900px; margin: 0 auto; padding: 0 15px;">
+        <h1 style="color: #dc3545; font-family: 'Oswald', sans-serif; text-align: center; margin-bottom: 20px;">
+            Mobile Mechanic Auto & Trucks LLC
+        </h1>
+        <h3 style="text-align: center; color: #333; margin-bottom: 15px;">
+            Professional Mobile Auto & Truck Repair – We Come to You! Or we can Bring your vehicle to our shop
+        </h3>
+
+        <p style="font-size: 16px; line-height: 1.8; color: #444; text-align: left;">
+            Looking for an honest, reliable, and experienced mobile mechanic? You've come to the right place! At Mobile Mechanic Auto & Truck LLC, we bring professional repair and maintenance services directly to your home, workplace, roadside, or business. If your vehicle needs it, chances are we can fix it.
+        </p>
+        <p style="font-size: 16px; line-height: 1.8; color: #444; text-align: left;">
+            Our goal is simple: provide high-quality repairs, fair pricing, and outstanding customer service while saving you the hassle of taking your vehicle to a shop.
+        </p>
+
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #dc3545;">
+            <p style="font-size: 16px; font-weight: bold; color: #333; margin: 0;">
+                🚗 We Service Cars, SUVs, Pickup Trucks, Vans, Fleet Vehicles, Box Trucks, Diesel Trucks, and Semi-Trucks.
+            </p>
+        </div>
+
+        <!-- Services Accordion -->
+        <h2 style="color: #dc3545; font-family: 'Oswald', sans-serif; margin: 30px 0 15px 0; text-align: center;">
+            Our Services Include:
+        </h2>
+
+        <div id="servicesAccordion">
+            <!-- Category 1: Fluid Services -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🔧 Fluid Services & Filters</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Oil changes</span>
+                    <span class="service-item">Synthetic oil services</span>
+                    <span class="service-item">Oil filter replacement</span>
+                    <span class="service-item">Air filter replacement</span>
+                    <span class="service-item">Cabin air filter replacement</span>
+                    <span class="service-item">Fuel filter replacement</span>
+                    <span class="service-item">Transmission fluid service</span>
+                    <span class="service-item">Differential fluid service</span>
+                    <span class="service-item">Transfer case service</span>
+                    <span class="service-item">Coolant flushes</span>
+                </div>
+            </div>
+
+            <!-- Category 2: Cooling System -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🌡️ Cooling System</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Radiator replacement</span>
+                    <span class="service-item">Water pump replacement</span>
+                    <span class="service-item">Thermostat replacement</span>
+                    <span class="service-item">Heater hose replacement</span>
+                    <span class="service-item">Radiator hose replacement</span>
+                    <span class="service-item">Coolant leak diagnosis and repair</span>
+                </div>
+            </div>
+
+            <!-- Category 3: Brake System -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🛑 Brake System</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Brake pads</span>
+                    <span class="service-item">Brake rotors</span>
+                    <span class="service-item">Brake calipers</span>
+                    <span class="service-item">Brake hoses</span>
+                    <span class="service-item">Brake fluid flushes</span>
+                    <span class="service-item">Brake bleeding</span>
+                    <span class="service-item">ABS diagnosis</span>
+                    <span class="service-item">Master cylinder replacement</span>
+                    <span class="service-item">Wheel cylinders</span>
+                    <span class="service-item">Brake boosters</span>
+                    <span class="service-item">Parking brake repairs</span>
+                </div>
+            </div>
+
+            <!-- Category 4: Electrical & Starting System -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>⚡ Electrical & Starting System</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Alternator replacement</span>
+                    <span class="service-item">Starter replacement</span>
+                    <span class="service-item">Battery replacement</span>
+                    <span class="service-item">Battery testing</span>
+                    <span class="service-item">Battery cables and grounds</span>
+                    <span class="service-item">Charging system diagnosis</span>
+                    <span class="service-item">Serpentine belt replacement</span>
+                    <span class="service-item">Belt tensioners</span>
+                    <span class="service-item">Idler pulleys</span>
+                    <span class="service-item">Timing belts</span>
+                    <span class="service-item">Timing chain diagnosis</span>
+                    <span class="service-item">Spark plugs</span>
+                    <span class="service-item">Ignition coils</span>
+                    <span class="service-item">Glow plugs</span>
+                    <span class="service-item">Fuel injectors</span>
+                    <span class="service-item">Fuel pumps</span>
+                    <span class="service-item">Throttle body service</span>
+                    <span class="service-item">Intake manifold repairs</span>
+                </div>
+            </div>
+
+            <!-- Category 5: Engine Diagnostics & Sensors -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🔍 Engine Diagnostics & Sensors</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Engine sensors</span>
+                    <span class="service-item">Oxygen sensors</span>
+                    <span class="service-item">Mass airflow sensors (MAF)</span>
+                    <span class="service-item">MAP sensors</span>
+                    <span class="service-item">Camshaft sensors</span>
+                    <span class="service-item">Crankshaft sensors</span>
+                    <span class="service-item">Knock sensors</span>
+                    <span class="service-item">Engine diagnostics</span>
+                    <span class="service-item">Check engine light diagnosis</span>
+                    <span class="service-item">Computer diagnostics</span>
+                    <span class="service-item">Electrical troubleshooting</span>
+                    <span class="service-item">Wiring repairs</span>
+                    <span class="service-item">Fuse and relay diagnosis</span>
+                </div>
+            </div>
+
+            <!-- Category 6: Suspension & Steering -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🔄 Suspension & Steering</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Suspension repairs</span>
+                    <span class="service-item">Shocks</span>
+                    <span class="service-item">Struts</span>
+                    <span class="service-item">Coil springs</span>
+                    <span class="service-item">Sway bar links</span>
+                    <span class="service-item">Sway bar bushings</span>
+                    <span class="service-item">Tie rods</span>
+                    <span class="service-item">Inner tie rods</span>
+                    <span class="service-item">Outer tie rods</span>
+                    <span class="service-item">Ball joints</span>
+                    <span class="service-item">Upper control arms</span>
+                    <span class="service-item">Lower control arms</span>
+                    <span class="service-item">Pitman arms</span>
+                    <span class="service-item">Idler arms</span>
+                    <span class="service-item">CV axles</span>
+                    <span class="service-item">Wheel bearings</span>
+                    <span class="service-item">Hub assemblies</span>
+                    <span class="service-item">Steering components</span>
+                    <span class="service-item">Power steering repairs</span>
+                    <span class="service-item">Steering racks</span>
+                    <span class="service-item">Steering pumps</span>
+                    <span class="service-item">U-joints</span>
+                    <span class="service-item">Driveshaft repairs</span>
+                    <span class="service-item">Axle repairs</span>
+                </div>
+            </div>
+
+            <!-- Category 7: Exhaust System -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🔊 Exhaust System</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Exhaust repairs</span>
+                    <span class="service-item">Mufflers</span>
+                    <span class="service-item">Catalytic converters</span>
+                    <span class="service-item">Exhaust manifolds</span>
+                    <span class="service-item">Flex pipes</span>
+                    <span class="service-item">Oxygen sensor replacement</span>
+                </div>
+            </div>
+
+            <!-- Category 8: A/C & Heating -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>❄️ A/C & Heating</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">A/C diagnosis</span>
+                    <span class="service-item">A/C compressor replacement</span>
+                    <span class="service-item">A/C condenser replacement</span>
+                    <span class="service-item">A/C recharge</span>
+                    <span class="service-item">Blower motor replacement</span>
+                    <span class="service-item">Heater core diagnosis</span>
+                    <span class="service-item">Evaporator diagnosis</span>
+                </div>
+            </div>
+
+            <!-- Category 9: Body & Interior -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🚪 Body & Interior</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Window regulators</span>
+                    <span class="service-item">Door handles</span>
+                    <span class="service-item">Door locks</span>
+                    <span class="service-item">Power window repairs</span>
+                    <span class="service-item">Power lock repairs</span>
+                    <span class="service-item">Wiper motors</span>
+                    <span class="service-item">Wiper linkage repairs</span>
+                    <span class="service-item">Headlights</span>
+                    <span class="service-item">Taillights</span>
+                    <span class="service-item">Turn signals</span>
+                    <span class="service-item">Bulb replacement</span>
+                    <span class="service-item">Trailer wiring</span>
+                </div>
+            </div>
+
+            <!-- Category 10: Inspections & Fleet -->
+            <div class="service-category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <span>🔎 Inspections & Fleet Services</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-body">
+                    <span class="service-item">Pre-purchase vehicle inspections</span>
+                    <span class="service-item">Preventive maintenance</span>
+                    <span class="service-item">Fleet maintenance</span>
+                    <span class="service-item">Diesel diagnostics</span>
+                    <span class="service-item">DEF system diagnosis</span>
+                    <span class="service-item">Forced regeneration (DPF regen)</span>
+                    <span class="service-item">Roadside diagnostics</span>
+                    <span class="service-item">No-start diagnosis</span>
+                    <span class="service-item">No-crank diagnosis</span>
+                    <span class="service-item">Overheating diagnosis</span>
+                    <span class="service-item">Engine performance diagnosis</span>
+                    <span class="service-item">Suspension inspections</span>
+                    <span class="service-item">Complete vehicle inspections</span>
+                    <span class="service-item">And much more!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 30px 0; border-left: 4px solid #dc3545;">
+            <h3 style="color: #dc3545; font-family: 'Oswald', sans-serif; text-align: center;">Why Choose Us?</h3>
+            <ul class="no-bullets" style="text-align: left; font-size: 16px; line-height: 2; padding-left: 20px;">
+                <li>✔ Honest and transparent service</li>
+                <li>✔ Friendly, respectful, and experienced technicians</li>
+                <li>✔ Fast response times</li>
+                <li>✔ Quality workmanship you can trust</li>
+                <li>✔ Fair and competitive pricing</li>
+                <li>✔ Mobile service that comes to your location</li>
+                <li>✔ We treat every vehicle like it's our own</li>
+            </ul>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center; padding: 20px 0;">
+            <p style="font-size: 18px; font-weight: bold; color: #333;">
+                Whether it's routine maintenance, an unexpected breakdown, or a major repair, we're committed to getting you safely back on the road as quickly as possible.
+            </p>
+            <p style="font-size: 17px; color: #dc3545;">
+                <strong>No job is too big or too small. If your vehicle needs repair, give us a call—we're here to help!</strong>
+            </p>
+            <div style="margin: 20px 0;">
+                <p style="font-size: 18px; font-weight: bold;">
+                    <a href="tel:+12166092567" style="text-decoration: none; color: inherit;">📞 (216) 609-2567</a> 
+                    <span style="font-weight: normal; color: #666;">- English Speaker</span>
+                </p>
+                <p style="font-size: 18px; font-weight: bold;">
+                    <a href="tel:+14405066785" style="text-decoration: none; color: inherit;">📞 (440) 506-6785</a> 
+                    <span style="font-weight: normal; color: #666;">- Arabic Speaker</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleCategory(element) {
+        const body = element.nextElementSibling;
+        const arrow = element.querySelector('.arrow');
+
+        if (body.classList.contains('show')) {
+            body.classList.remove('show');
+            arrow.classList.remove('open');
+        } else {
+            // Close all other open categories
+            document.querySelectorAll('.category-body.show').forEach(function(openBody) {
+                openBody.classList.remove('show');
+            });
+            document.querySelectorAll('.arrow.open').forEach(function(openArrow) {
+                openArrow.classList.remove('open');
+            });
+
+            // Open the clicked one
+            body.classList.add('show');
+            arrow.classList.add('open');
+        }
+    }
+</script>
+
+
+
+

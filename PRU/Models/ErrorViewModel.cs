@@ -1,4 +1,4 @@
-namespace PRU.Models;
+namespace MobileMech.Models;
 
 public class ErrorViewModel
 {

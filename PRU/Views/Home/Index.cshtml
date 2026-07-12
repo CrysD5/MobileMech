@@ -2,60 +2,62 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="welcome-container" style="text-align: center; margin-top: 25px;">
-    <h1 style="font-size: 2.5em;">Khadilkar Vidula MD</h1>
-    <p style="font-size: 1.75em;">Welcome to <strong style="color: coral; font-family: 'Yomogi', serif;">Pediatrics R US</strong>!</p>
-    <p style="font-size: 1.1em; ">
-        <strong style="font-family: 'Yomogi', serif; color: coral;">Address:</strong> 18660 Bagley Rd, Middleburg Heights, OH 44130<br>
-        <strong style="font-family: 'Yomogi', serif; color: coral;">Phone:</strong> (440)888-1500<br>
-        <strong style="font-family: 'Yomogi', serif; color: coral;">Hours:</strong> M - F 9:00 AM - 5:00 PM
-    </p>
-</div>
-
-<div class="text-center appointment-button" style="margin-top: 20px; margin-bottom: 25px;">
-    <!-- Google Calendar Appointment Scheduling begin -->
-    <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-    <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
-    <script>
-        (function() {
-            var target = document.currentScript;
-
-            function loadSchedulingButton() {
-                calendar.schedulingButton.load({
-                    url: 'https://calendar.google.com/calendar/appointments/AcZssZ09ezJqHXFmzbKjGDH_047J4EaCDt0zbN2rBuw=?gv=true',
-                    color: '#F4511E',
-                    label: 'Book an appointment',
-                    target
-            });
-          }
-
-          window.addEventListener('load', function() {
-            loadSchedulingButton();
-
-            setInterval(function() {
-              target.innerHTML = ""; // Clear previous button
-            }, 100); // Adjust the time if needed
-          });
-        })();
-    </script>
-    <!-- end Google Calendar Appointment Scheduling -->
-</div>
-
-<div class="office-locations-container">
-    <h2 class="locations-title">Office Locations</h2>
-
-    <div class="locations">
-        <div class="location">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5988.11452792179!2d-81.83475798884626!3d41.37284057118198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8830eeb484fbfadd%3A0x19c3ebb3f0feda32!2sPediatrics%20R%20US%3A%20Khadilkar%20Vidula%20MD!5e0!3m2!1sen!2sus!4v1738605100497!5m2!1sen!2sus"
-                    width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+<div class="welcome-container" style="text-align: center; margin-top: 25px;font-family:'lora';">
+    <h1>Mobile Mechanic Auto and Truck, LLC</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-5 justify-content-center">
+            <img src="~/imgs/logo-front.jpg" class="img-fluid" alt="logo info" />
         </div>
-        <div class="location">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2989.3794854957496!2d-81.66371082355677!3d41.47437189059454!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8830fac39f95b815%3A0x9f3ce331bff662fa!2s3100%20E%2045th%20St%20%23504%2C%20Cleveland%2C%20OH%2044127!5e0!3m2!1sen!2sus!4v1738871582199!5m2!1sen!2sus"
-                    width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <div class="col info" style="align-content: center;">
+            <p class="info-txt">
+                <strong class="red" style="font-family: 'Oswald', serif; color: red;">Phone:</strong>
+                <a href="tel:+12166092567" style="text-decoration: none; color: inherit;">(216) 609-2567</a><br>
+                <strong class="red" style="font-family: 'Oswald', serif; color: red;">Email:</strong>
+                <a href="mailto:Saminsurance2024@gmail.com?subject=Inquiry%20from%20Website" style="text-decoration: none; color: inherit;">
+                    Saminsurance2024@gmail.com
+                </a><br>
+                <strong class="red" style="font-family: 'Oswald', serif; color: red;">Hours:</strong> Monday - Saturday Open 24 Hours<br>
+                Sunday 8:00 AM - 2:00 PM
+            </p>
         </div>
     </div>
 </div>
 
+<div class="location-container" style="text-align: center; margin-top: 25px; font-family: 'lora';">
+    <h2 class="location-title" style="color: black;">Our Locations</h2>
+
+    <div class="row justify-content-center">
+        <!-- Location 1: Avon -->
+        <div class="col-12 col-md-5 avon">
+            <div class="location-wrapper">
+                <p style="margin-bottom: 8px;">
+                    <strong class="red" style="font-family: 'Oswald', serif; color: red;">Avon Location</strong><br />
+                    2800 Center Rd, Avon, OH 44011
+                </p>
+                <div class="ratio ratio-16x9" style="max-width: 100%; margin: 0 auto;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2990.640232528541!2d-82.0194635!3d41.447027399999996!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8830912368e624f3%3A0xdff895d3acc570c7!2sMobile%20Mechanic%20auto%20%26%20Trucks!5e0!3m2!1sen!2sus!4v1783092793497!5m2!1sen!2sus"
+                            style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location 2: Elyria -->
+        <div class="col-12 col-md-5 elyria">
+            <div class="location-wrapper">
+                <p style="margin-bottom: 8px;">
+                    <strong class="red" style="font-family: 'Oswald', serif; color: red;">Elyria Location</strong><br />
+                    41517 N Ridge Rd, Elyria, OH 44035
+                </p>
+                <div class="ratio ratio-16x9" style="max-width: 100%; margin: 0 auto;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47860.90095715261!2d-82.11407413046874!3d41.4325748037639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88309bf8ef24492d%3A0xfd3c2fc3041f6d17!2s41517%20N%20Ridge%20Rd%2C%20Elyria%2C%20OH%2044035!5e0!3m2!1sen!2sus!4v1783438970887!5m2!1sen!2sus"
+                            style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 

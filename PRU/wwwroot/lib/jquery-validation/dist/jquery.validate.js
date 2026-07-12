@@ -1352,16 +1352,16 @@ $.extend( $.validator, {
 				return;
 			}
 			if ( val.param || val.depends ) {
-				var keepRule = true;
+				var keeMobileMechle = true;
 				switch ( typeof val.depends ) {
 				case "string":
-					keepRule = !!$( val.depends, element.form ).length;
+					keeMobileMechle = !!$( val.depends, element.form ).length;
 					break;
 				case "function":
-					keepRule = val.depends.call( element, element );
+					keeMobileMechle = val.depends.call( element, element );
 					break;
 				}
-				if ( keepRule ) {
+				if ( keeMobileMechle ) {
 					rules[ prop ] = val.param !== undefined ? val.param : true;
 				} else {
 					$.data( element.form, "validator" ).resetElements( $( element ) );

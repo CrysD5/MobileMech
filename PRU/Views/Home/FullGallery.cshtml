@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Full Gallery";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Our Photo Gallery</h1>
+        <a asp-action="PhotoGallery" asp-controller="Home" class="btn btn-outline-secondary">
+            ← Back to Overview
+        </a>
+    </div>
+
+    <!-- Full Gallery Grid -->
+    <div class="row">
+        @{
+            // Define your gallery images here
+            var galleryImages = new List<string>
+                {
+                "/imgs/logo-back.jpg",
+                "/imgs/1.jpg",
+                "/imgs/2.jpg",
+                "/imgs/3.jpg",
+                "/imgs/4.jpg",
+                "/imgs/5.jpg",
+                "/imgs/6.jpg",
+                "/imgs/7.jpg",
+                "/imgs/8.jpg",
+                "/imgs/9.jpg"
+                // Add all your gallery images here
+                };
+        }
+
+        @foreach (var imagePath in galleryImages)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="@imagePath"
+                         class="card-img-top"
+                         alt="Gallery image"
+                         style="height: 200px; object-fit: cover; cursor: pointer;"
+                         onclick="openImage(this.src)"
+                         loading="lazy" />
+                    <div class="card-body text-center">
+                        <small class="text-muted">Click image to enlarge</small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Lightbox Modal for Enlarged View -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Photo Gallery</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" alt="Enlarged image" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openImage(src) {
+            document.getElementById('modalImage').src = src;
+            var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+            modal.show();
+        }
+    </script>
+}
