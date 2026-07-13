@@ -2,6 +2,7 @@ html {
   font-size: 20px;
 }
 
+
 .info {
     text-align: center;
 }
@@ -71,6 +72,15 @@ body {
 }
 
 .welcome-container {
+    background-color: #0096ff17;
+    padding: 20px;
+    color: black;
+    border-radius: 5px;
+    margin: 10px 0;
+    border: 1.5px solid #ff0000;
+}
+
+.introduction-container {
     background-color: #0096ff17;
     padding: 20px;
     color: black;
@@ -232,4 +242,178 @@ body {
 .no-bullets {
     list-style: none;
     padding-left: 0;
+}
+
+/* Floating Call Now Button */
+
+.float-call-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #dc3545;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+    z-index: 9999;
+    transition: box-shadow 0.3s ease;
+    text-decoration: none;
+    animation: pulse 2s infinite;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+    .float-call-btn:active {
+        cursor: grabbing;
+        animation: none;
+    }
+
+    .float-call-btn.dragging {
+        transition: none !important;
+        animation: none !important;
+        box-shadow: 0 8px 35px rgba(220, 53, 69, 0.6);
+        transform: scale(1.05);
+        cursor: grabbing;
+    }
+
+    .float-call-btn:hover {
+        transform: scale(1.05);
+        background: #c82333;
+        box-shadow: 0 6px 25px rgba(220, 53, 69, 0.6);
+    }
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 30px rgba(220, 53, 69, 0.7);
+    }
+
+    100% {
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+    }
+}
+
+.float-call-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+    pointer-events: none;
+}
+
+/* ============ TOOLTIP STYLES ============ */
+.float-call-btn .tooltip-text {
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Lora', serif;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    /* Remove default positioning - let JavaScript handle it - cxd450 */
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+}
+
+    /* Arrow styling - shared across all positions - cxd450 */
+    .float-call-btn .tooltip-text::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 6px solid transparent;
+    }
+
+/* ----- Tooltip on the RIGHT (button is on left side) - cxd450 ----- */
+.float-call-btn.tooltip-right .tooltip-text {
+    left: 70px;
+    right: auto;
+}
+
+    .float-call-btn.tooltip-right .tooltip-text::after {
+        left: -8px;
+        right: auto;
+        border-right-color: #333;
+        border-left-color: transparent;
+    }
+
+/* ----- Tooltip on the LEFT (button is on right side) - cxd450 ----- */
+.float-call-btn.tooltip-left .tooltip-text {
+    right: 70px;
+    left: auto;
+}
+
+    .float-call-btn.tooltip-left .tooltip-text::after {
+        right: -8px;
+        left: auto;
+        border-left-color: #333;
+        border-right-color: transparent;
+    }
+
+/* ----- Tooltip on TOP (button is at bottom) - cxd450 ----- */
+.float-call-btn.tooltip-top .tooltip-text {
+    bottom: 70px;
+    top: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+    .float-call-btn.tooltip-top .tooltip-text::after {
+        top: auto;
+        bottom: -8px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        border-top-color: #333;
+        border-bottom-color: transparent;
+        border-left-color: transparent;
+        border-right-color: transparent;
+    }
+
+/* ----- Tooltip on BOTTOM (button is at top) - cxd450 ----- */
+.float-call-btn.tooltip-bottom .tooltip-text {
+    top: 70px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+    .float-call-btn.tooltip-bottom .tooltip-text::after {
+        top: -8px;
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        border-bottom-color: #333;
+        border-top-color: transparent;
+        border-left-color: transparent;
+        border-right-color: transparent;
+    }
+
+/* Show tooltip on hover - cxd450 */
+.float-call-btn:hover .tooltip-text {
+    opacity: 1;
+}
+
+@media (max-width: 576px) {
+    .float-call-btn .tooltip-text {
+        display: none !important;
+    }
 }

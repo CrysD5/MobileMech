@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/MobileMech.styles.css" asp-append-version="true" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -63,6 +63,182 @@
             tooltipTriggerList.forEach(function (tooltipTriggerEl) {
                 new bootstrap.Tooltip(tooltipTriggerEl);
             });
+        });
+    </script>
+    <!-- Floating Call Now Button -->
+    <!-- The button -->
+    <a href="tel:+12166092567" class="float-call-btn" id="floatCallBtn">
+        <svg viewBox="0 0 24 24">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+        </svg>
+        <span class="tooltip-text">Call Now for an Appointment 📞</span>
+    </a>
+
+    <!-- Drag + Smart Tooltip Script - cxd450 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('floatCallBtn');
+            const tooltip = btn.querySelector('.tooltip-text');
+            let isDragging = false;
+            let offsetX, offsetY;
+            let startX, startY;
+            let dragDistance = 0;
+
+                    // ============ Function to update tooltip position ============ 
+        function updateTooltipPosition() {
+            const rect = btn.getBoundingClientRect();
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Remove all tooltip position classes - cxd450
+            btn.classList.remove('tooltip-left', 'tooltip-right', 'tooltip-top', 'tooltip-bottom');
+
+            // Calculate available space on each side - cxd450
+            const spaceRight = windowWidth - rect.right;
+            const spaceLeft = rect.left;
+            const spaceTop = rect.top;
+            const spaceBottom = windowHeight - rect.bottom;
+
+            // Minimum space needed for tooltip (approx 100px) - cxd450
+            const minSpace = 100;
+
+            // Find the largest space that's big enough - cxd450
+            const options = [
+                { side: 'right', space: spaceRight },
+                { side: 'left', space: spaceLeft },
+                { side: 'bottom', space: spaceBottom },
+                { side: 'top', space: spaceTop }
+            ];
+
+            // Sort by space descending, prefer the largest - cxd450
+            options.sort((a, b) => b.space - a.space);
+
+            // Find the first option with enough space - cxd450
+            let bestSide = 'right'; // Default fallback - cxd450
+            for (let option of options) {
+                if (option.space > minSpace) {
+                    bestSide = option.side;
+                    break;
+                }
+            }
+
+            // Apply the appropriate class - cxd450
+            btn.classList.add(`tooltip-${bestSide}`);
+        }
+            // ============ Mouse events ============ 
+            btn.addEventListener('mousedown', function(e) {
+                if (e.button !== 0) return;
+                isDragging = true;
+                dragDistance = 0;
+                startX = e.clientX;
+                startY = e.clientY;
+                const rect = btn.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+                btn.classList.add('dragging');
+                btn.style.transition = 'none';
+                btn.style.animation = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                dragDistance = Math.sqrt(
+                    Math.pow(e.clientX - startX, 2) +
+                    Math.pow(e.clientY - startY, 2)
+                );
+                if (dragDistance > 5) {
+                    isClicked = false;
+                }
+                let newX = e.clientX - offsetX;
+                let newY = e.clientY - offsetY;
+                const btnRect = btn.getBoundingClientRect();
+                const maxX = window.innerWidth - btnRect.width;
+                const maxY = window.innerHeight - btnRect.height;
+                newX = Math.max(0, Math.min(newX, maxX));
+                newY = Math.max(0, Math.min(newY, maxY));
+                btn.style.left = newX + 'px';
+                btn.style.top = newY + 'px';
+                btn.style.right = 'auto';
+                btn.style.bottom = 'auto';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mouseup', function(e) {
+                if (isDragging) {
+                    isDragging = false;
+                    btn.classList.remove('dragging');
+                    btn.style.transition = 'all 0.3s ease';
+                    btn.style.animation = 'pulse 2s infinite';
+                    // Update tooltip position after drag - cxd450
+                    updateTooltipPosition();
+                    if (dragDistance < 10) {
+                        isClicked = true;
+                    }
+                }
+            });
+
+            // ============ Touch events ============
+            btn.addEventListener('touchstart', function(e) {
+                const touch = e.touches[0];
+                isDragging = true;
+                dragDistance = 0;
+                startX = touch.clientX;
+                startY = touch.clientY;
+                const rect = btn.getBoundingClientRect();
+                offsetX = touch.clientX - rect.left;
+                offsetY = touch.clientY - rect.top;
+                btn.classList.add('dragging');
+                btn.style.transition = 'none';
+                btn.style.animation = 'none';
+            }, { passive: true });
+
+            btn.addEventListener('touchmove', function(e) {
+                if (!isDragging || !e.touches.length) return;
+                const touch = e.touches[0];
+                dragDistance = Math.sqrt(
+                    Math.pow(touch.clientX - startX, 2) +
+                    Math.pow(touch.clientY - startY, 2)
+                );
+                if (dragDistance > 10) {
+                    isClicked = false;
+                }
+                let newX = touch.clientX - offsetX;
+                let newY = touch.clientY - offsetY;
+                const btnRect = btn.getBoundingClientRect();
+                const maxX = window.innerWidth - btnRect.width;
+                const maxY = window.innerHeight - btnRect.height;
+                newX = Math.max(0, Math.min(newX, maxX));
+                newY = Math.max(0, Math.min(newY, maxY));
+                btn.style.left = newX + 'px';
+                btn.style.top = newY + 'px';
+                btn.style.right = 'auto';
+                btn.style.bottom = 'auto';
+            }, { passive: true });
+
+            btn.addEventListener('touchend', function(e) {
+                if (isDragging) {
+                    isDragging = false;
+                    btn.classList.remove('dragging');
+                    btn.style.transition = 'all 0.3s ease';
+                    btn.style.animation = 'pulse 2s infinite';
+                    updateTooltipPosition();
+                }
+            }, { passive: true });
+
+            // ============ Click prevention ============
+            btn.addEventListener('click', function(e) {
+                if (dragDistance > 10) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
+
+            // ============ Update tooltip on window resize ============
+            window.addEventListener('resize', updateTooltipPosition);
+
+            // ============ Initial tooltip position ============
+            updateTooltipPosition();
         });
     </script>
 </body>

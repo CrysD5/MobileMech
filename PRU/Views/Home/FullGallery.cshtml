@@ -1,7 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Full Gallery";
 }
-
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1>Our Photo Gallery</h1>
@@ -13,7 +12,7 @@
     <!-- Full Gallery Grid -->
     <div class="row">
         @{
-            // Define your gallery images here
+            // Define gallery images here - cxd450
             var galleryImages = new List<string>
                 {
                 "/imgs/logo-back.jpg",
@@ -25,8 +24,7 @@
                 "/imgs/6.jpg",
                 "/imgs/7.jpg",
                 "/imgs/8.jpg",
-                "/imgs/9.jpg"
-                // Add all your gallery images here
+                "/imgs/9.jpg"                
                 };
         }
 
@@ -49,7 +47,7 @@
     </div>
 </div>
 
-<!-- Lightbox Modal for Enlarged View -->
+<!-- Lightbox Modal for Enlarged View - cxd450 -->
 <div class="modal fade" id="imageModal" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
