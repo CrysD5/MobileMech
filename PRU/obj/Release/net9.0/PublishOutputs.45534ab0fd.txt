@@ -1,7 +1,0 @@
-C:\Users\matri\source\repos\MobileMech\publish\PRU.exe
-C:\Users\matri\source\repos\MobileMech\publish\appsettings.Development.json
-C:\Users\matri\source\repos\MobileMech\publish\appsettings.json
-C:\Users\matri\source\repos\MobileMech\publish\PRU.dll
-C:\Users\matri\source\repos\MobileMech\publish\PRU.deps.json
-C:\Users\matri\source\repos\MobileMech\publish\PRU.runtimeconfig.json
-C:\Users\matri\source\repos\MobileMech\publish\PRU.pdb
