@@ -13,24 +13,6 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    /*public async Task<IActionResult> Index()
-    {
-        // Fetch photos from Google Places API
-        var photos = await _placesService.GetPlacePhotosAsync(10);
-
-        var viewModel = new PhotoGalleryViewModel
-        {
-            BusinessName = photos.DisplayName,
-            Photos = photos.Photos.Select(p => new PRU.Models.PhotoViewModel
-            {
-                PhotoUri = p.PhotoUri,
-                Attribution = p.Attribution
-            }).ToList()
-        };
-
-        return View(viewModel);
-    }*/
-
     public IActionResult Index()
     {
         return View();
